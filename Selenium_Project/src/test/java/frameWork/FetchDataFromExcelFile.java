@@ -1,0 +1,28 @@
+package frameWork;
+
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.ss.usermodel.WorkbookFactory;
+
+public class FetchDataFromExcelFile {
+	public static void main(String[] args) throws Throwable {
+		//step1=path connection
+		FileInputStream fis=new FileInputStream("C:\\Users\\ACER\\OneDrive\\Documents\\Excelfilefetching.xlsx");
+		//step2 keep workbook in read mode
+		Workbook book=WorkbookFactory.create(fis);
+		//step 3-navigate in to sheet
+		Sheet sheet=book.getSheet("product");
+		//step4 naviagte to row
+		Row row=sheet.getRow(3);
+		//step5navigate to cell
+		Cell cell=row.getCell(3);
+	   String excelData=cell.getStringCellValue();
+	   System.out.println(excelData);
+
+}
+}
